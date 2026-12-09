@@ -72,8 +72,17 @@ run: $(OUTPUT).bin
 
 debug: $(OUTPUT).debug
 
+# Run in the breadfruit simulator (MangoPi MQ Pro model, Joy Bonnet on the
+# keyboard). Build with the simulator's ISA first; see ../SIMULATOR.md:
+#   make clean && make ARCH='-march=rv64gc -mabi=lp64' sim
+BREADFRUIT ?= $(HOME)/projects/pipi
+BF_SCRIPT = $(BREADFRUIT)/demo/mangodoom/joybonnet.bread
+sim: $(OUTPUT).elf
+	@test -f $(BF_SCRIPT) || { echo "$(BF_SCRIPT) not found: update breadfruit (master) or set BREADFRUIT=" >&2; exit 1; }
+	$(BREADFRUIT)/bf --board mangopi_mq_pro --script $(BF_SCRIPT) $<
+
 clean:
 	rm -rf $(OBJDIR) $(OUTPUT).elf $(OUTPUT).bin
 
-.PHONY: all run clean debug
+.PHONY: all run clean debug sim
 .PRECIOUS: %.elf %.o
