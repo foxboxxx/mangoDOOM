@@ -27,8 +27,8 @@ or, with an ELF you already have:
 
 | Key | Joy Bonnet | In DOOM |
 | --- | --- | --- |
-| arrows | stick | move / turn, menu up and down |
-| `z` | A | fire |
+| `w` `a` `s` `d` or arrows | stick | move / turn, menu up and down |
+| Space or `z` | A | fire |
 | `x` | X | use (doors, switches) |
 | Enter | SELECT | Enter (menu select) |
 | Tab | START | Esc (open the menu) |
